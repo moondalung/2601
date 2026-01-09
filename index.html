@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>안용중학교 땡땡 알리미</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #A7C7E7; /* 파스텔톤 하늘색 */
+            position: relative;
+            overflow: hidden;
+        }
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .cloud1 {
+            width: 100px;
+            height: 60px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .cloud1::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            top: -20px;
+            left: 20px;
+        }
+        .cloud1::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: -10px;
+            left: 60px;
+        }
+        .cloud2 {
+            width: 120px;
+            height: 70px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+        .cloud2::before {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            top: -25px;
+            left: 25px;
+        }
+        .cloud2::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            top: -15px;
+            left: 75px;
+        }
+        .cloud3 {
+            width: 80px;
+            height: 50px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+        .cloud3::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            top: -15px;
+            left: 15px;
+        }
+        .cloud3::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            top: -5px;
+            left: 55px;
+        }
+        .cloud4 {
+            width: 90px;
+            height: 55px;
+            top: 50%;
+            right: 10%;
+            animation-delay: 15s;
+        }
+        .cloud4::before {
+            content: '';
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 50%;
+            top: -20px;
+            left: 20px;
+        }
+        .cloud4::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            top: -10px;
+            left: 65px;
+        }
+        .timer-container {
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #34495e;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .timer-display {
+            font-size: 64px;
+            font-weight: 300;
+            margin: 30px 0;
+            color: #2c3e50;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 70px;
+            padding: 12px;
+            margin: 0 8px;
+            font-size: 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+        button {
+            padding: 12px 24px;
+            margin: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .start {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .stop {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+        .reset {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            background-color: #e0e0e0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            width: 0%;
+            transition: width 1s ease;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+    <div class="timer-container">
+        <h1>안용중학교 땡땡 알리미</h1>
+        <div class="timer-display" id="timer">00:00</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div>
+            <input type="number" id="minutes" placeholder="분" min="0" max="59">
+            <input type="number" id="seconds" placeholder="초" min="0" max="59">
+            <button class="set-time" onclick="setTime()">시간 설정</button>
+        </div>
+        <div>
+            <button class="start" onclick="startTimer()">시작</button>
+            <button class="stop" onclick="stopTimer()">정지</button>
+            <button class="reset" onclick="resetTimer()">리셋</button>
+        </div>
+    </div>
+
+    <script>
+        let timerInterval;
+        let totalSeconds = 0;
+        let initialSeconds = 0;
+
+        function setTime() {
+            const minutes = parseInt(document.getElementById('minutes').value) || 0;
+            const seconds = parseInt(document.getElementById('seconds').value) || 0;
+            totalSeconds = minutes * 60 + seconds;
+            initialSeconds = totalSeconds;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            document.getElementById('timer').textContent = 
+                String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+            if (initialSeconds > 0) {
+                const progress = (totalSeconds / initialSeconds) * 100;
+                document.getElementById('progress-fill').style.width = progress + '%';
+            } else {
+                document.getElementById('progress-fill').style.width = '0%';
+            }
+        }
+
+        function startTimer() {
+            if (totalSeconds > 0 && !timerInterval) {
+                timerInterval = setInterval(() => {
+                    totalSeconds--;
+                    updateDisplay();
+                    if (totalSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        setTimeout(() => {
+                            alert('시간이 끝났습니다!');
+                        }, 1000);
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            stopTimer();
+            totalSeconds = 0;
+            initialSeconds = 0;
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>
